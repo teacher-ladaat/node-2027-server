@@ -1,18 +1,22 @@
 import User from "../models/user.model.js";
+import { generateToken } from "../utils/jwt.js";
 
 export const getAllUsers = (req, res, next) => { };
 export const getProfile = (req, res, next) => { };
 
+// הרשמה - נחזיר טוקן
 export const register = async (req, res, next) => {
     const u = new User(req.body);
 
     // save - שהצפינה את הסיסמא ורק אח"כ שמר בדטהבייס pre הלך אוטומטית לפונקצית
     await u.save();
-
     // u מכיל את הסיסמא המוצפנת
-    res.status(201).json(u);
+
+    const token = generateToken(u); // מחלץ את נתוני ההרשאה ויוצר מהם טוקן
+    res.status(201).json({ userIcon: u.username[0] ,token });
 };
 
+// התחברות - נחזיר טוקן
 export const login = async (req, res, next) => {
     // username=String, email=ddd@ddd, password=String
     // TODO: מניחים שיש או שם או אימייל
@@ -35,7 +39,10 @@ export const login = async (req, res, next) => {
         return next({ status: 404, msg: `invalid username/email/password`, type: 'resource-not-found' });
     }
 
-    return res.json(u);
+    const token = generateToken(u); // מחלץ את נתוני ההרשאה ויוצר מהם טוקן
+
+    // מקובל להחזיר אוביקט במבנה זהה להרשמה
+    return res.json({ userIcon: u.username[0] ,token });
 };
 
 export const updatePassword = (req, res, next) => { };

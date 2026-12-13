@@ -2,14 +2,16 @@ import { model, Schema } from "mongoose";
 import bcrypt from "bcrypt";
 
 const userSchema = new Schema({
-    username: { type: String, unique: true },
-    email:  { type: String, unique: true },
-    password: String,
-    address: {
+    // _id אוטומטי                           // yes
+    username: { type: String, unique: true }, // no
+    email:  { type: String, unique: true },   // no
+    password: String,                         // no
+    address: {                                // no
         num: Number,
         street: String,
         city: String
-    }
+    },
+    role: { type: String, enum: ['admin', 'worker', 'user'], default: 'user' } // yes
 });
 
 // save, findByIdAndUpdate, updateOne, ...
