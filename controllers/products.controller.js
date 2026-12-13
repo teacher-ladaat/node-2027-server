@@ -112,6 +112,10 @@ export const updateProduct = async (req, res, next) => {
 };
 
 export const deleteProduct = async (req, res, next) => {
+    if (req.user.role !== 'admin') {
+        return next({ error: 'not admin', status: 403 });
+    }
+
     const { id } = req.params;
     try {
         // תמיד נבדוק קודם חוקיות של איי-די
